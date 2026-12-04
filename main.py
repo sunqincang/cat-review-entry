@@ -1,0 +1,12 @@
+import os
+
+# One fixed cat review, written byte-for-byte: two stars, a great laptop
+# bed, a terrible door policy, and 3am zoomies that get no applause.
+line = "Two stars: great laptop bed, terrible door policy, and my 3am zoomies get no applause."
+
+# The harness runs the entry with /output as its output directory; honor
+# MAKEFUN_OUTPUT_DIR when the runner sets one, otherwise use /output.
+out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+os.makedirs(out_dir, exist_ok=True)
+with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+    f.write(line)
