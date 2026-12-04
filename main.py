@@ -4,6 +4,9 @@ import os
 # bed, a terrible door policy, and 3am zoomies that get no applause.
 line = "Two stars: great laptop bed, terrible door policy, and my 3am zoomies get no applause."
 
+# No trailing newline: the gate counts the file's characters (1 to 120),
+# so the program writes exactly the line, nothing more.
+
 # The harness runs the entry with /output as its output directory; honor
 # MAKEFUN_OUTPUT_DIR when the runner sets one, otherwise use /output.
 out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
